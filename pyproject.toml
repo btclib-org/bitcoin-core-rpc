@@ -47,7 +47,7 @@
 # The ceiling is the minor after the newest one uv.lock locks, which is
 # where uv's versioning policy puts a breaking change, this backend
 # releasing with uv and versioned by it
-requires = ["uv_build>=0.12.0,<0.14"]
+requires = ["uv_build>=0.12.0,<0.15"]
 build-backend = "uv_build"
 
 [project]
@@ -282,14 +282,14 @@ check = [
     # is [build-system]'s own specifier, so the environment satisfies
     # `requires` by construction and the isolated fallback -- which needs
     # an index -- is never asked for
-    "uv_build>=0.12.0,<0.14",
+    "uv_build>=0.12.0,<0.15",
 ]
 # the build backend .clusterfuzzlite/build.sh installs the package with, in
 # the fuzz container and non-isolated, so that the backend is a hashed
 # entry of .clusterfuzzlite/requirements.txt -- this lock exported --
 # rather than whatever an isolated build resolves off the index.
 # [build-system]'s own specifier, the way `check`'s is
-fuzz = ["uv_build>=0.12.0,<0.14"]
+fuzz = ["uv_build>=0.12.0,<0.15"]
 docs = [
     # furo pulls in soupsieve through beautifulsoup4, and the soupsieve
     # releases free of advisories declare a Requires-Python above
